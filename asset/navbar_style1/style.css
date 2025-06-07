@@ -1,0 +1,61 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Ini hanya mempengaruhi direct children (nav dan button) */
+  padding: 1rem 7rem;
+  background-color: #f2e6dc;
+
+  box-shadow: 0 2px 5px #333333;
+}
+
+.logo-text {
+  font-weight: bold;
+  cursor: default;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-links a {
+  text-decoration: none;
+  margin: 0 20px;
+  color: black;
+}
+
+button {
+  background-color: #b87d7f;
+  color: white;
+  font-weight: 500;
+  padding: 12px 36px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #fbf7f7;
+  color: #b87d7f;
+  box-shadow: 0 2px 4px black;
+}
+
+.hero-section {
+  position: relative;
+  z-index: 1; /*gapake juga ga apa, soalnya elemen di halaman saat ini cuma header dan section */
+  background-image: url(/asset/bg-custom1.svg);
+  background-size: cover; /* Menyesuaikan ukuran supaya full screen */
+  background-position: center; /* Tengahin gambarnya */
+  background-repeat: no-repeat; /* Supaya nggak diulang-ulang */
+  min-height: 100vh; /* Biar selalu setinggi layar */
+}
