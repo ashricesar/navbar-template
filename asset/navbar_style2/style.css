@@ -28,7 +28,7 @@ body {
   font-family: "DM Sans", sans-serif;
   color: var(--text);
 
-  background-image: url("asset/bg-custom1.svg");
+  background-image: url("../bg-custom1.svg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
