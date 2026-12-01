@@ -28,7 +28,7 @@ body {
   font-family: "DM Sans", sans-serif;
   color: var(--text);
 
-  background-image: url("../bg-custom1.svg");
+  background-image: url("https://ashricesar.github.io/navbar-template/asset/bg-custom1.svg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -69,105 +69,113 @@ header {
   transition: 0.35s ease;
 }
 
-
-/* LOGO */
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.logo-text {
-  font-family: "Playfair Display", serif;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -2px;
-  color: var(--pink-dark);
-}
-
-/* ANIMATED COQUETTE BOW */
-
-.logo-bow {
-  position: relative;
-  display: inline-block;
-  width: 25px;
-  height: 24px;
-
-  background: radial-gradient(
-    circle,
-    var(--pink-dark) 0 3px,
-    transparent 3.5px
-  );
-
-  animation: bowMove 2.5s ease-in-out infinite;
-}
-
-.logo-bow::before,
-.logo-bow::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-
-  width: 11px;
-  height: 14px;
-
-  border: 2px solid var(--pink);
-  background: rgba(217, 143, 165, 0.15);
-}
-
-.logo-bow::before {
-  left: 0;
-  border-radius: 80% 20% 70% 30%;
-  transform: rotate(25deg);
-}
-
-.logo-bow::after {
-  right: 0;
-  border-radius: 20% 80% 30% 70%;
-  transform: rotate(-25deg);
-}
-
-/* BOW ANIMATION */
-
-@keyframes bowMove {
-  0%, 100% {
-    transform: rotate(-8deg) translateY(0);
-  }
-
-  50% {
-    transform: rotate(10deg) translateY(-4px);
-  }
-}
-
-
-/* NAVIGATION */
+/* ================================
+   NAVIGATION LINKS
+================================ */
 
 .nav-links {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 }
 
 .nav-links a {
   position: relative;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 20px;
+  border-radius: 30px;
 
   color: #987681;
+  font-family: "DM Sans", sans-serif;
   font-size: 13px;
   font-weight: 600;
 
-  padding: 11px 19px;
-  border-radius: 30px;
-
+  text-decoration: none;
   transition: all 0.3s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+/* Hover Effect */
+
+.nav-links a:hover {
   color: var(--pink-dark);
   background: rgba(244, 211, 222, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Active Link */
+
+.nav-links a.active {
+  color: var(--pink-dark);
+  background: rgba(244, 211, 222, 0.55);
+}
+
+/* Smooth Hover */
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+
+  width: 0;
+  height: 1px;
+  background: var(--pink-dark);
+
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 25%;
+}
+
+/* ================================
+   COQUETTE LOGO
+================================ */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.logo-text {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--pink-dark);
+  line-height: 1;
+}
+
+/* RIBBON */
+
+.logo-bow {
+  display: block;
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+  overflow: visible;
+
+  transform-origin: center;
+  animation: bowSway 2.8s ease-in-out infinite;
+}
+
+/* RIBBON ANIMATION */
+
+@keyframes bowSway {
+  0%,
+  100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(6deg) translateY(-3px);
+  }
 }
 
 /* LOGIN BUTTON */
@@ -355,6 +363,11 @@ header {
 
   .logo-text {
     font-size: 29px;
+  }
+
+  .logo-bow {
+    width: 29px;
+    height: 29px;
   }
 
   .menu-toggle {
